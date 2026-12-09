@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#c1ff38">
+  <title>Все наши фото</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="content.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body class="album-page">
+  <header class="topbar"><a class="wordmark" href="./" aria-label="Главная">BIRTHDÄY<span aria-hidden="true">✶</span></a><nav aria-label="Навигация"><a href="./">На главную</a></nav></header>
+  <main class="album-main"><div class="album-heading"><p class="handwritten">Собрали, что вспомнили.</p><h1>ВСЕ <span>НАШИ.</span></h1><p id="album-count"></p></div><div id="all-photos" class="photo-wall"></div></main>
+  <footer><span>Продолжение следует.</span><a href="./">На главную</a></footer>
+  <dialog id="lightbox" aria-label="Просмотр фотографии"><div class="lightbox-top"><span id="lightbox-counter"></span><button id="close-lightbox" class="icon-button" type="button" aria-label="Закрыть фотографию">×</button></div><img id="lightbox-image" alt=""><div class="lightbox-bottom"><button id="previous-photo" class="small-button" type="button" aria-label="Предыдущее фото">Назад</button><p id="lightbox-caption"></p><button id="next-photo" class="small-button" type="button" aria-label="Следующее фото">Дальше</button></div></dialog>
+</body>
+</html>

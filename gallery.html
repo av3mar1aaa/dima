@@ -8,19 +8,14 @@
   <link rel="stylesheet" href="style.css">
   <script src="content.js" defer></script>
   <script src="script.js" defer></script>
-  <script src="text-editor.js" defer></script>
+  <script src="page-text.js" defer></script>
+  <script src="soundtrack.js" defer></script>
 </head>
 <body class="album-page">
-  <header class="topbar"><a class="wordmark" href="./" aria-label="Главная"><span data-text="brand">BIRTHDÄY</span><span aria-hidden="true">✶</span></a><nav aria-label="Навигация"><a href="./"><span data-text="nav.home">На главную</span></a></nav></header>
+  <header class="topbar"><a class="wordmark" href="./" aria-label="Главная"><span data-text="brand">BIRTHDÄY</span><span aria-hidden="true">✶</span></a><nav aria-label="Навигация"><a href="./"><span data-text="nav.home">На главную</span></a></nav><button class="sound-toggle" id="sound-toggle" type="button" aria-label="Включить звук" aria-pressed="false"><span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i></span><span id="sound-label">Включить звук</span></button></header>
   <main class="album-main"><div class="album-heading"><p class="handwritten" data-text="album.note">Собрали, что вспомнили.</p><h1><span data-text="album.title1">ВСЕ </span><span data-text="album.title2">НАШИ.</span></h1><p id="album-count"></p></div><div id="all-photos" class="photo-wall"></div></main>
   <footer><span data-text="footer.album">Продолжение следует.</span><a href="./"><span data-text="nav.home">На главную</span></a></footer>
   <dialog id="lightbox" aria-label="Просмотр фотографии"><div class="lightbox-top"><span id="lightbox-counter"></span><button id="close-lightbox" class="icon-button" type="button" aria-label="Закрыть фотографию">×</button></div><img id="lightbox-image" alt=""><div class="lightbox-bottom"><button id="previous-photo" class="small-button" type="button" aria-label="Предыдущее фото"><span data-text="viewer.previous">Назад</span></button><p id="lightbox-caption"></p><button id="next-photo" class="small-button" type="button" aria-label="Следующее фото"><span data-text="viewer.next">Дальше</span></button></div></dialog>
-  <div class="editor-launch"><button type="button" id="edit-text">Редактировать текст</button></div>
-  <aside class="text-editor" id="text-editor" aria-label="Редактор текста" hidden>
-    <div class="editor-heading"><strong>Нажми на любой выделенный текст и пиши</strong><button type="button" id="finish-editing">Готово</button></div>
-    <p>Черновик сохраняется в этом браузере. Для публикации скачай content.js и замени его в репозитории GitHub. Фотографии останутся на месте.</p>
-    <div class="editor-buttons"><button type="button" id="download-text">Скачать content.js</button><button type="button" id="reset-text">Сбросить черновик</button></div>
-    <p id="text-status" role="status" aria-live="polite"></p>
-  </aside>
+  <audio id="soundtrack" src="audio/rokstar.mp3" loop preload="metadata"></audio>
 </body>
 </html>

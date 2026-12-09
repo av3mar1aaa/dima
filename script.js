@@ -29,7 +29,6 @@ function showPhoto(index) {
   byId("next-photo").disabled = photos.length < 2;
 }
 function openPhoto(index) {
-  if (document.body.classList.contains("text-editing")) return;
   showPhoto(index);
   lightbox.showModal();
 }
@@ -147,7 +146,7 @@ if (film) {
   function animateFilm(timestamp) {
     const elapsed = lastFrame === null ? 0 : Math.min(timestamp - lastFrame, 50);
     lastFrame = timestamp;
-    if (!manuallyPaused && !hovered && !focused && !touching && !reducedMotion.matches && !document.hidden && !document.body.classList.contains("text-editing") && !lightbox.open && photos.length > 1) {
+    if (!manuallyPaused && !hovered && !focused && !touching && !reducedMotion.matches && !document.hidden && !lightbox.open && photos.length > 1) {
       autoplayRemainder += elapsed * .045;
       const pixels = Math.trunc(autoplayRemainder);
       if (pixels) { moveFilm(pixels); autoplayRemainder -= pixels; }
@@ -167,7 +166,7 @@ const celebrate = byId("celebrate");
 let celebrating = false;
 if (celebrate) celebrate.addEventListener("click", () => {
   byId("celebration-status").textContent = "С днём рождения!";
-  if (document.body.classList.contains("text-editing") || celebrating || reducedMotion.matches) return;
+  if (celebrating || reducedMotion.matches) return;
   celebrating = true;
   for (let i = 0; i < 55; i++) {
     const piece = document.createElement("span");

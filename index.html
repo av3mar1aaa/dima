@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#b5ff37">
+  <meta name="description" content="Маленький сайт для большого повода. Поздравление и наши любимые моменты.">
+  <title>С днём рождения!</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="content.js" defer></script>
+  <script src="gallery-export.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><a class="wordmark" href="#">BIRTHDÄY<span class="tiny-star" aria-hidden="true">✧</span></a><a class="nav-link" href="#memories">Наши моменты</a></header>
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-copy"><p class="eyebrow">A new era / Твой день</p><h1 id="title">С днём<br><em>рождения!</em></h1><p class="hero-note" id="intro"></p><a class="pill" href="#letter">Открыть послание</a></div>
+      <div class="orbital-art" aria-label="Хромированная планета с орбитами">
+        <span class="art-label">BIRTHDAY TRANSMISSION</span>
+        <svg class="orbital" viewBox="0 0 500 500" aria-hidden="true">
+          <defs>
+            <radialGradient id="sphere" cx="32%" cy="25%" r="76%"><stop stop-color="#f4ffe9"/><stop offset=".15" stop-color="#8a9d78"/><stop offset=".3" stop-color="#303c29"/><stop offset=".47" stop-color="#d3e5c4"/><stop offset=".52" stop-color="#66775b"/><stop offset=".7" stop-color="#182314"/><stop offset="1" stop-color="#020500"/></radialGradient>
+            <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#edffe3"/><stop offset=".3" stop-color="#5e714d"/><stop offset=".52" stop-color="#d6ffbe"/><stop offset=".7" stop-color="#354329"/><stop offset="1" stop-color="#caff9a"/></linearGradient>
+          </defs>
+          <g fill="none" stroke="#b5ff37" stroke-width=".6" opacity=".22"><circle cx="250" cy="250" r="218"/><path d="M250 10V490M10 250H490"/></g>
+          <ellipse cx="250" cy="250" rx="230" ry="72" transform="rotate(-34 250 250)" fill="none" stroke="url(#chrome)" stroke-width="11"/>
+          <circle cx="250" cy="250" r="133" fill="url(#sphere)" stroke="#e4ffd1" stroke-opacity=".3"/>
+          <path d="M59 379C102 419 257 366 378 279C431 241 463 204 452 184" fill="none" stroke="url(#chrome)" stroke-width="11"/>
+          <ellipse cx="250" cy="250" rx="193" ry="58" transform="rotate(58 250 250)" fill="none" stroke="url(#chrome)" stroke-width="3"/>
+          <path d="M408 88V126M389 107H427" stroke="#b5ff37" stroke-width="2"/><circle cx="87" cy="342" r="6" fill="#b5ff37"/>
+        </svg>
+        <div class="art-bottom"><span>ЕЩЁ ОДИН ГОД.<br>СЛЕДУЮЩИЙ УРОВЕНЬ.</span><span class="art-cross" aria-hidden="true">✧</span></div>
+      </div>
+    </section>
+    <section class="letter" id="letter" aria-labelledby="letter-title"><div class="section-side"><p class="eyebrow">Личное послание</p><span class="asterisk" aria-hidden="true">✳</span></div><div class="letter-body"><h2 id="letter-title"></h2><div id="greeting"></div><p class="signature" id="signature"></p></div></section>
+    <section class="memories" id="memories" aria-labelledby="gallery-title">
+      <div class="gallery-heading"><div><p class="eyebrow">Memory archive</p><h2 id="gallery-title">Наши <em>моменты.</em></h2></div><p>Хорошо, что мы<br>есть друг у друга.</p></div>
+      <details class="gallery-editor" id="gallery-editor">
+        <summary>Добавить свои фото</summary>
+        <p>Выбери до 20 фотографий и добавь подписи. Фото появятся здесь для предварительного просмотра. Чтобы их увидели все, скачай архив, распакуй его и замени файлы в репозитории сайта.</p>
+        <div class="editor-actions"><label class="pill file-picker">Выбрать фото<input id="photo-files" type="file" accept="image/jpeg,image/png,image/webp" multiple></label><button class="pill secondary" id="export-gallery" type="button">Скачать галерею ZIP</button></div>
+        <p class="editor-hint">JPG, PNG или WebP, до 20 МБ на файл. Фото автоматически уменьшаются до 1600 пикселей. Изменения в предпросмотре исчезнут при перезагрузке — сначала скачай архив.</p>
+        <p class="editor-status" id="gallery-status" role="status" aria-live="polite"></p>
+      </details>
+      <div class="gallery" id="gallery"></div>
+    </section>
+    <section class="closing"><span aria-hidden="true">✳</span><h2>Дальше — <em>ещё больше.</em></h2><p>Новых историй, встреч и поводов улыбаться.</p><button class="pill" id="celebrate" type="button">RAGE MODE</button><p class="sr-only" id="celebration-status" role="status"></p></section>
+  </main>
+  <footer>Для своего <span aria-hidden="true">✧</span><a href="#">В начало</a></footer>
+  <dialog id="lightbox" aria-label="Просмотр фотографии"><button class="close" id="close-lightbox" aria-label="Закрыть фотографию" type="button">×</button><img id="lightbox-image" alt=""><p id="lightbox-caption"></p></dialog>
+</body>
+</html>

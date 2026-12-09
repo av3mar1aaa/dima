@@ -7,12 +7,17 @@ import vm from 'node:vm';
 class Element {
   constructor() {
     this.children = [];
+    this.dataset = {};
+    this.scrollLeft = 0;
+    this.clientWidth = 300;
+    this.offsetWidth = 1000;
     this.attributes = {};
     this.listeners = {};
     this.style = { setProperty() {} };
-    this.classList = { add() {}, remove() {}, toggle() {} };
+    this.classList = { add() {}, remove() {}, toggle() {}, contains() { return false; } };
     this.textContent = '';
   }
+  get firstElementChild() { return this.children[0]; }
   append(...nodes) { this.children.push(...nodes); }
   setAttribute(key, value) { this.attributes[key] = value; }
   addEventListener(type, handler) { this.listeners[type] = handler; }
@@ -32,10 +37,11 @@ function page(kind, photos, reduce = false) {
   const elements = Object.fromEntries(ids.map((id) => [id, new Element()]));
   vm.runInNewContext(source, {
     window: {
+      requestAnimationFrame() {},
       birthdayContent: { name: 'Дима', intro: 'Привет', greeting: ['С днём рождения'], signature: 'Друг', photos },
       matchMedia: () => ({ matches: reduce, addEventListener() {} }),
     },
-    document: { getElementById: (id) => elements[id] || null, createElement: () => new Element() },
+    document: { body: new Element(), getElementById: (id) => elements[id] || null, createElement: () => new Element() },
   });
   return elements;
 }
@@ -75,4 +81,24 @@ test('Empty and single-photo galleries do not expose a motion control', () => {
 
 test('Reduced motion hides automatic playback control', () => {
   assert.equal(page('home', photos, true)['toggle-motion'].hidden, true);
+});
+
+test('Wheel moves the film immediately without a click or focus, in either direction', () => {
+  const elements = page('home', photos);
+  const viewport = elements['film-window'];
+  let prevented = 0;
+  const wheel = (deltaY, extra = {}) => viewport.listeners.wheel({
+    deltaY, deltaX: 0, deltaMode: 0, ctrlKey: false,
+    preventDefault() { prevented++; }, ...extra,
+  });
+  wheel(120);
+  assert.equal(viewport.scrollLeft, 120);
+  wheel(-200);
+  assert.equal(viewport.scrollLeft, 920);
+  wheel(0, { deltaX: 40 });
+  assert.equal(viewport.scrollLeft, 960);
+  assert.equal(prevented, 3);
+  wheel(100, { ctrlKey: true });
+  assert.equal(viewport.scrollLeft, 960);
+  assert.equal(prevented, 3);
 });

@@ -10,6 +10,7 @@ if (byId("intro")) {
   for (const paragraph of content.greeting) {
     const p = document.createElement("p");
     p.textContent = paragraph;
+    p.dataset.text = `greeting.${byId("greeting").children.length}`;
     byId("greeting").append(p);
   }
 }
@@ -22,12 +23,13 @@ function showPhoto(index) {
   const photo = photos[currentPhoto];
   byId("lightbox-image").src = photo.src;
   byId("lightbox-image").alt = photo.alt || photo.caption || "Наш совместный момент";
-  byId("lightbox-caption").textContent = photo.caption || "";
+  byId("lightbox-caption").textContent = content.texts?.[`photo.${currentPhoto}.caption`] ?? photo.caption ?? "";
   byId("lightbox-counter").textContent = `${currentPhoto + 1} / ${photos.length}`;
   byId("previous-photo").disabled = photos.length < 2;
   byId("next-photo").disabled = photos.length < 2;
 }
 function openPhoto(index) {
+  if (document.body.classList.contains("text-editing")) return;
   showPhoto(index);
   lightbox.showModal();
 }
@@ -59,6 +61,7 @@ function photoCard(photo, index, isFilm = false) {
   if (photo.caption) {
     const caption = document.createElement("figcaption");
     caption.textContent = photo.caption;
+    caption.dataset.text = `photo.${index}.caption`;
     figure.append(caption);
   }
   return figure;
@@ -79,7 +82,7 @@ if (film) {
   function updateMotion() {
     const paused = manuallyPaused || reducedMotion.matches;
     viewport.classList.toggle("is-paused", paused);
-    motionButton.textContent = paused ? "Крутить ленту" : "Пауза";
+    motionButton.textContent = content.texts?.["photos.motion"] || (paused ? "Крутить ленту" : "Пауза");
     motionButton.setAttribute("aria-pressed", String(paused));
   }
   motionButton.addEventListener("click", () => {
@@ -114,11 +117,44 @@ if (film) {
   }
   motionButton.hidden = reducedMotion.matches || photos.length < 2;
   updateMotion();
-  // Keep a focused photo on screen when navigating using the keyboard.
-  viewport.addEventListener("focusin", () => viewport.classList.add("keyboard-mode"));
-  viewport.addEventListener("focusout", () => {
-    if (!viewport.contains(document.activeElement)) viewport.classList.remove("keyboard-mode");
-  });
+  let hovered = false;
+  let focused = false;
+  let touching = false;
+  let lastFrame = null;
+  let autoplayRemainder = 0;
+  viewport.addEventListener("pointerenter", (event) => { if (event.pointerType !== "touch") hovered = true; });
+  viewport.addEventListener("pointerleave", () => { hovered = false; });
+  viewport.addEventListener("focusin", () => { focused = true; });
+  viewport.addEventListener("focusout", () => { focused = viewport.contains(document.activeElement); });
+  viewport.addEventListener("touchstart", () => { touching = true; }, { passive: true });
+  viewport.addEventListener("touchend", () => { touching = false; }, { passive: true });
+  viewport.addEventListener("touchcancel", () => { touching = false; }, { passive: true });
+  function moveFilm(delta) {
+    const width = film.firstElementChild?.offsetWidth || 0;
+    const canLoop = !reducedMotion.matches && photos.length > 1 && width > viewport.clientWidth;
+    const next = viewport.scrollLeft + delta;
+    viewport.scrollLeft = canLoop ? ((next % width) + width) % width : next;
+  }
+  // Handle wheel input on hover; no click or keyboard focus is needed.
+  viewport.addEventListener("wheel", (event) => {
+    if (event.ctrlKey || photos.length < 2) return;
+    const raw = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+    if (!raw) return;
+    event.preventDefault();
+    const unit = event.deltaMode === 1 ? 24 : event.deltaMode === 2 ? viewport.clientWidth : 1;
+    moveFilm(raw * unit);
+  }, { passive: false });
+  function animateFilm(timestamp) {
+    const elapsed = lastFrame === null ? 0 : Math.min(timestamp - lastFrame, 50);
+    lastFrame = timestamp;
+    if (!manuallyPaused && !hovered && !focused && !touching && !reducedMotion.matches && !document.hidden && !document.body.classList.contains("text-editing") && !lightbox.open && photos.length > 1) {
+      autoplayRemainder += elapsed * .045;
+      const pixels = Math.trunc(autoplayRemainder);
+      if (pixels) { moveFilm(pixels); autoplayRemainder -= pixels; }
+    }
+    window.requestAnimationFrame(animateFilm);
+  }
+  window.requestAnimationFrame(animateFilm);
 }
 const wall = byId("all-photos");
 if (wall) {
@@ -131,7 +167,7 @@ const celebrate = byId("celebrate");
 let celebrating = false;
 if (celebrate) celebrate.addEventListener("click", () => {
   byId("celebration-status").textContent = "С днём рождения!";
-  if (celebrating || reducedMotion.matches) return;
+  if (document.body.classList.contains("text-editing") || celebrating || reducedMotion.matches) return;
   celebrating = true;
   for (let i = 0; i < 55; i++) {
     const piece = document.createElement("span");
